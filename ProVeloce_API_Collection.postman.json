@@ -1,0 +1,362 @@
+{
+  "info": {
+    "name": "ProVeloce Microservices API",
+    "description": "Complete API collection for all ProVeloce microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Module1 - Auth Service",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url_module1}}/api/health",
+              "host": ["{{base_url_module1}}"],
+              "path": ["api", "health"]
+            }
+          }
+        },
+        {
+          "name": "User Signup",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"Password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url_module1}}/api/auth/user/signup",
+              "host": ["{{base_url_module1}}"],
+              "path": ["api", "auth", "user", "signup"]
+            }
+          }
+        },
+        {
+          "name": "User Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set(\"access_token\", jsonData.data.accessToken);",
+                  "    pm.environment.set(\"refresh_token\", jsonData.data.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"Password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url_module1}}/api/auth/user/login",
+              "host": ["{{base_url_module1}}"],
+              "path": ["api", "auth", "user", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_module1}}/api/user/me",
+              "host": ["{{base_url_module1}}"],
+              "path": ["api", "user", "me"]
+            }
+          }
+        },
+        {
+          "name": "Expert Signup",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Expert\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"Password123\",\n  \"skills\": [\"JavaScript\", \"Node.js\", \"React\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url_module1}}/api/auth/expert/signup",
+              "host": ["{{base_url_module1}}"],
+              "path": ["api", "auth", "expert", "signup"]
+            }
+          }
+        },
+        {
+          "name": "Admin Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set(\"admin_token\", jsonData.data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin_password\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url_module1}}/api/auth/admin/login",
+              "host": ["{{base_url_module1}}"],
+              "path": ["api", "auth", "admin", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module-2 - Matching Service",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url_module2}}/api/health",
+              "host": ["{{base_url_module2}}"],
+              "path": ["api", "health"]
+            }
+          }
+        },
+        {
+          "name": "Get All Experts",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url_module2}}/api/experts",
+              "host": ["{{base_url_module2}}"],
+              "path": ["api", "experts"]
+            }
+          }
+        },
+        {
+          "name": "Get Recommended Experts",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url_module2}}/api/experts/recommended?task=build%20a%20REST%20API",
+              "host": ["{{base_url_module2}}"],
+              "path": ["api", "experts", "recommended"],
+              "query": [
+                {"key": "task", "value": "build a REST API"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Expert by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url_module2}}/api/experts/1",
+              "host": ["{{base_url_module2}}"],
+              "path": ["api", "experts", "1"]
+            }
+          }
+        },
+        {
+          "name": "Match Experts",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task_description\": \"Build a REST API with Python and FastAPI\",\n  \"experts\": [\n    {\n      \"id\": 1,\n      \"name\": \"Sarah Chen\",\n      \"skills\": [\"Python\", \"FastAPI\", \"React\"],\n      \"experience\": \"8 years\",\n      \"availability\": true\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url_module2}}/api/match",
+              "host": ["{{base_url_module2}}"],
+              "path": ["api", "match"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module-2 AI Engine",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url_ai}}/health",
+              "host": ["{{base_url_ai}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Match Experts (Direct)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task_description\": \"Build a REST API with Python\",\n  \"experts\": [\n    {\n      \"id\": 1,\n      \"name\": \"Expert 1\",\n      \"skills\": [\"Python\", \"FastAPI\"],\n      \"experience\": \"5 years\",\n      \"availability\": true\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url_ai}}/match",
+              "host": ["{{base_url_ai}}"],
+              "path": ["match"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module-5 - Admin + Chat",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url_module5}}/health",
+              "host": ["{{base_url_module5}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"Password123\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url_module5}}/api/auth/register",
+              "host": ["{{base_url_module5}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Get User Tasks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_module5}}/api/user/tasks?page=1&limit=10",
+              "host": ["{{base_url_module5}}"],
+              "path": ["api", "user", "tasks"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "limit", "value": "10"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Dashboard Analytics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_module5}}/api/admin/analytics",
+              "host": ["{{base_url_module5}}"],
+              "path": ["api", "admin", "analytics"]
+            }
+          }
+        },
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_module5}}/api/notifications?page=1&limit=20",
+              "host": ["{{base_url_module5}}"],
+              "path": ["api", "notifications"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "limit", "value": "20"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url_module1",
+      "value": "http://localhost:5001",
+      "type": "string"
+    },
+    {
+      "key": "base_url_module2",
+      "value": "http://localhost:5002",
+      "type": "string"
+    },
+    {
+      "key": "base_url_module5",
+      "value": "http://localhost:5003",
+      "type": "string"
+    },
+    {
+      "key": "base_url_ai",
+      "value": "http://localhost:8001",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
+
+
+
+

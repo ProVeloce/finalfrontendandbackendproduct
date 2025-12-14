@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO Meta Tags -->
+    <title>ProVeloce - AI-Powered Skill as a Service Platform</title>
+    <meta name="description" content="ProVeloce connects companies with verified experts for micro-task execution. AI-powered matching, quality guaranteed." />
+    <meta name="keywords" content="freelance, experts, skill marketplace, AI matching, micro-tasks, B2B" />
+    <meta name="author" content="ProVeloce" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="ProVeloce - AI-Powered Skill as a Service" />
+    <meta property="og:description" content="Connect with verified experts. Execute micro-tasks. Scale your business." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://proveloce.com" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ProVeloce - AI-Powered Skill as a Service" />
+    <meta name="twitter:description" content="Connect with verified experts. Execute micro-tasks. Scale your business." />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#FF6B6B" />
+    
+    <style>
+      * {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+      
+      body {
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      /* Prevent FOUC for dark mode */
+      html.dark {
+        background-color: #1A1D21;
+        color-scheme: dark;
+      }
+    </style>
+    
+    <!-- Dark mode initialization to prevent flash -->
+    <script>
+      try {
+        const saved = localStorage.getItem('theme-storage');
+        if (saved) {
+          const { state } = JSON.parse(saved);
+          if (state?.isDarkMode) {
+            document.documentElement.classList.add('dark');
+          }
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

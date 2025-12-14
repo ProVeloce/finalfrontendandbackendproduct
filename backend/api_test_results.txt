@@ -1,0 +1,89 @@
+﻿
+========================================
+   ProVeloce API Testing Suite
+========================================
+
+
+--- ROOT & HEALTH ENDPOINTS ---
+
+âo. Root Endpoint - Status: 200
+âo. Health Check - Status: 200
+âo. API Health Check - Status: 200
+
+--- AUTHENTICATION ENDPOINTS ---
+
+â?O User Signup - Status: 500 - {"success":false,"message":"Internal server error","detail":"localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 5.0s, Topology Description: ]>"}
+â?O User Login - Status: 500 - {"success":false,"message":"Internal server error","detail":"localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 5.0s, Topology Description: ]>"}
+â?O Expert Signup - Status: 500 - {"success":false,"message":"Internal server error","detail":"localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 5.0s, Topology Description: ]>"}
+â?O Expert Login - Status: 500 - {"success":false,"message":"Internal server error","detail":"localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 5.0s, Topology Description: ]>"}
+â?O General Login - Status: 500 - {"success":false,"message":"Internal server error","detail":"localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 5.0s, Topology Description: ]>"}
+
+--- USER ENDPOINTS ---
+
+â?O Get User Profile - Status: 403 - {"detail":"Not authenticated"}
+â?O Get Current User (me) - Status: 403 - {"detail":"Not authenticated"}
+â?O Update User Profile - Status: 403 - {"detail":"Not authenticated"}
+
+--- EXPERT ENDPOINTS ---
+
+â?O Get All Experts - Status: 500 - {"success":false,"message":"Internal server error","detail":"localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 5.0s, Topology Description: ]>"}
+â?O Get Experts (with filter) - Status: 500 - {"success":false,"message":"Internal server error","detail":"localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 5.0s, Topology Description: ]>"}
+â?O Get Expert Profile (me) - Status: 400 - {"detail":"Invalid expert ID"}
+â?O Get Expert Profile - Status: 400 - {"detail":"Invalid expert ID"}
+â?O Update Expert Profile - Status: 403 - {"detail":"Not authenticated"}
+â?O Update Expert Skills - Status: 403 - {"detail":"Not authenticated"}
+â?O Get Recommended Experts - Status: 500 - {"success":false,"message":"Internal server error","detail":"localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 5.0s, Topology Description: ]>"}
+
+--- AI MATCHING ENDPOINTS ---
+
+âo. AI Match Experts - Status: 200
+â?O Get Matched Experts from DB - Status: 500 - {"detail":"Failed to match experts: localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 5.0s, Topology Description: ]>"}
+
+--- TASK ENDPOINTS ---
+
+â?O Create Task - Status: 403 - {"detail":"Not authenticated"}
+â?O Get User Tasks - Status: 403 - {"detail":"Not authenticated"}
+
+--- CHAT ENDPOINTS ---
+
+â?O Get User Chats - Status: 403 - {"detail":"Not authenticated"}
+
+--- NOTIFICATION ENDPOINTS ---
+
+â?O Get Notifications - Status: 403 - {"detail":"Not authenticated"}
+â?O Get Unread Count - Status: 403 - {"detail":"Not authenticated"}
+â?O Mark All as Read - Status: 403 - {"detail":"Not authenticated"}
+
+--- ADMIN ENDPOINTS (Require Admin Role) ---
+
+âs ï,? Get Analytics - Status: 403 (Expected or Auth Required)
+âs ï,? Get Audit Logs - Status: 403 (Expected or Auth Required)
+âs ï,? Get All Users (Admin) - Status: 403 (Expected or Auth Required)
+âs ï,? Get All Experts (Admin) - Status: 403 (Expected or Auth Required)
+âs ï,? Get All Tasks (Admin) - Status: 403 (Expected or Auth Required)
+âs ï,? Get Disputes - Status: 403 (Expected or Auth Required)
+
+--- LOGOUT ---
+
+
+========================================
+   TEST SUMMARY
+========================================
+
+Total Tests: 32
+Passed: 4
+Expected (Auth/Validation): 6
+Failed: 22
+
+--- Test Data Used ---
+User Email: testuser@example.com
+User Password: Password123!
+Expert Email: expert@example.com
+Expert Password: Password123!
+User ID: 
+Expert ID: 
+Task ID: 
+Chat ID: 
+
+========================================
+

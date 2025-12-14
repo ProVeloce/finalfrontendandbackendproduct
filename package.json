@@ -1,0 +1,35 @@
+{
+    "name": "proveloce-backend",
+    "version": "1.0.0",
+    "description": "ProVeloce Unified Backend - All Modules (1, 2, 5) in One Project",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "start:all": "powershell -ExecutionPolicy Bypass -File start-all-servers.ps1",
+        "start:module1": "cd Module1 && npm start",
+        "start:module2": "cd Module-2 && npm start",
+        "start:module5": "cd Module-5 && npm start",
+        "start:ai": "cd Module-2/ai_engine && py -m uvicorn app:app --host 0.0.0.0 --port 8001",
+        "install:all": "npm run install:module1 && npm run install:module2 && npm run install:module5",
+        "install:module1": "cd Module1 && npm install",
+        "install:module2": "cd Module-2 && npm install",
+        "install:module5": "cd Module-5 && npm install",
+        "install:ai": "cd Module-2/ai_engine && pip install -r requirements.txt",
+        "test:apis": "powershell -ExecutionPolicy Bypass -File test-all-apis.ps1",
+        "setup": "node setup.js"
+    },
+    "keywords": [
+        "proveloce",
+        "microservices",
+        "api",
+        "authentication",
+        "expert-matching",
+        "admin-panel"
+    ],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "concurrently": "^8.2.2",
+        "dotenv": "^16.3.1"
+    }
+}

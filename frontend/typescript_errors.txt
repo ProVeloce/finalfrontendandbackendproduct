@@ -1,0 +1,33 @@
+src/api/client.ts(1,29): error TS1484: 'InternalAxiosRequestConfig' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/pages/admin/Dashboard.tsx(9,5): error TS6133: 'CheckCircle' is declared but its value is never read.
+src/pages/admin/Dashboard.tsx(26,16): error TS6133: 'Badge' is declared but its value is never read.
+src/pages/admin/Dashboard.tsx(28,32): error TS2307: Cannot find module '../types' or its corresponding type declarations.
+src/pages/admin/Dashboard.tsx(92,57): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/pages/admin/Dashboard.tsx(97,55): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/pages/admin/Dashboard.tsx(260,57): error TS7006: Parameter '_' implicitly has an 'any' type.
+src/pages/admin/Dashboard.tsx(260,60): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/pages/admin/Dashboard.tsx(268,49): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/pages/admin/Dashboard.tsx(268,55): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/pages/auth/LoginPage.tsx(7,31): error TS2307: Cannot find module '../types' or its corresponding type declarations.
+src/pages/expert/Dashboard.tsx(18,35): error TS2307: Cannot find module '../types' or its corresponding type declarations.
+src/pages/expert/Dashboard.tsx(21,11): error TS6133: 'user' is declared but its value is never read.
+src/pages/expert/Dashboard.tsx(124,67): error TS7006: Parameter 'skill' implicitly has an 'any' type.
+src/pages/expert/Dashboard.tsx(142,29): error TS2322: Type '{ children: string; variant: "danger" | "success"; className: string; }' is not assignable to type 'IntrinsicAttributes & BadgeProps'.
+  Property 'className' does not exist on type 'IntrinsicAttributes & BadgeProps'.
+src/pages/user/CreateTask.tsx(3,42): error TS6133: 'Tag' is declared but its value is never read.
+src/pages/user/CreateTask.tsx(6,34): error TS2307: Cannot find module '../types' or its corresponding type declarations.
+src/pages/user/CreateTask.tsx(284,84): error TS7006: Parameter 'skill' implicitly has an 'any' type.
+src/pages/user/Dashboard.tsx(16,40): error TS2307: Cannot find module '../types' or its corresponding type declarations.
+src/pages/user/Dashboard.tsx(280,84): error TS7006: Parameter 'skill' implicitly has an 'any' type.
+src/pages/user/ExpertSearch.tsx(8,5): error TS6133: 'Clock' is declared but its value is never read.
+src/pages/user/ExpertSearch.tsx(17,60): error TS2307: Cannot find module '../types' or its corresponding type declarations.
+src/pages/user/ExpertSearch.tsx(208,80): error TS7006: Parameter 'skill' implicitly has an 'any' type.
+src/pages/user/ExpertSearch.tsx(298,66): error TS7006: Parameter 'skill' implicitly has an 'any' type.
+src/pages/user/ExpertSearch.tsx(396,79): error TS7006: Parameter 'skill' implicitly has an 'any' type.
+src/pages/user/ExpertSearch.tsx(409,71): error TS7006: Parameter 'reason' implicitly has an 'any' type.
+src/pages/user/ExpertSearch.tsx(409,79): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+src/pages/user/Notifications.tsx(13,5): error TS6133: 'Filter' is declared but its value is never read.
+src/pages/user/Notifications.tsx(15,16): error TS6133: 'Badge' is declared but its value is never read.
+src/pages/user/Notifications.tsx(17,60): error TS2307: Cannot find module '../types' or its corresponding type declarations.
+src/pages/user/Tasks.tsx(15,31): error TS6133: 'Input' is declared but its value is never read.
+src/pages/user/Tasks.tsx(17,39): error TS2307: Cannot find module '../types' or its corresponding type declarations.
